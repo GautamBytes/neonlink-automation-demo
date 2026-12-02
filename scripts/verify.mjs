@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { localClient, until } from './client.mjs';
+import { localClient, until, proofDirectory } from './client.mjs';
 
 const { api, instance } = await localClient();
 const prefix = `proof-${Date.now()}`,
@@ -107,7 +107,7 @@ checks.push(
 const details = await Promise.all(
   runs.map((id) => api(`/api/enquiries/${id}`)),
 );
-const output = resolve(process.env.NEON_PROOF_DIR ?? '.local/proof');
+const output = proofDirectory();
 await mkdir(output, { recursive: true });
 const proof = {
   passed: true,

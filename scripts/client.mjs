@@ -1,5 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+export const proofDirectory = (env = process.env) =>
+  resolve(
+    env.NEON_PROOF_DIR ?? resolve(env.NEON_DATA_DIR ?? '.local', 'proof'),
+  );
 export async function localClient() {
   const dir = resolve(process.env.NEON_DATA_DIR ?? '.local');
   const instance = JSON.parse(

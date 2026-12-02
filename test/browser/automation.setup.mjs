@@ -3,6 +3,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { proofDirectory } from '../../scripts/client.mjs';
 
 test('real n8n webhook and schedule pass the automation scenario matrix', async ({}, info) => {
   test.setTimeout(120_000);
@@ -11,10 +12,7 @@ test('real n8n webhook and schedule pass the automation scenario matrix', async 
     ['scripts/verify.mjs'],
     { env: process.env, timeout: 110_000 },
   );
-  const proof = resolve(
-    process.env.NEON_PROOF_DIR ?? '.local/proof',
-    'integration-proof.json',
-  );
+  const proof = resolve(proofDirectory(), 'integration-proof.json');
   await info.attach('Real n8n scenario proof', {
     body: await readFile(proof),
     contentType: 'application/json',

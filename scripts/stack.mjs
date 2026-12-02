@@ -118,6 +118,22 @@ const app = createApp({
   modelName,
   rates,
 });
+await writeFile(
+  resolve(dir, 'instance.json'),
+  JSON.stringify(
+    {
+      appUrl,
+      providerUrl,
+      n8nUrl,
+      modelName,
+      pid: process.pid,
+      startedAt: Date.now(),
+    },
+    null,
+    2,
+  ) + '\n',
+  { mode: 0o600 },
+);
 await new Promise((resolve) =>
   fixture.listen(providerPort, '127.0.0.1', resolve),
 );
@@ -236,22 +252,6 @@ try {
   }
   if (!ready)
     throw new Error('n8n did not become ready. Read the private n8n log.');
-  await writeFile(
-    resolve(dir, 'instance.json'),
-    JSON.stringify(
-      {
-        appUrl,
-        providerUrl,
-        n8nUrl,
-        modelName,
-        pid: process.pid,
-        startedAt: Date.now(),
-      },
-      null,
-      2,
-    ) + '\n',
-    { mode: 0o600 },
-  );
   console.log(
     JSON.stringify({
       event: 'ready',
