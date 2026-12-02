@@ -1,0 +1,11 @@
+node_modules/
+.local/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+.agents/
+AGENTS.md
+.DS_Store
+evidence/*.webm

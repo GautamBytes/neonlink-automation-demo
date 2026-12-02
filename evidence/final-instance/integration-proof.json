@@ -1,0 +1,623 @@
+{
+  "passed": true,
+  "generatedAt": "2026-12-02T07:06:08.110Z",
+  "modelMode": "deterministic-provider-fixture",
+  "orchestration": "Real n8n webhook and five-second schedule; verifier never calls the worker endpoint.",
+  "externalProviders": "Local CRM simulator and local test inbox. No live CRM or SMTP claim.",
+  "checks": [
+    "Repeated enquiry and repeated approval produced one completed run.",
+    "Rejected draft stopped without delivery.",
+    "Two CRM rate limits recovered automatically through the n8n schedule.",
+    "Persistent CRM outage stopped after three attempts in the review queue.",
+    "Invalid model output was quarantined and not delivered.",
+    "Lost delivery acknowledgement recovered with one local inbox receipt.",
+    "Onboarding recovery did not resend a follow-up. Three approved scenarios produced exactly three local messages."
+  ],
+  "runs": [
+    {
+      "key": "proof-1796195134383-approved",
+      "status": "completed",
+      "stage": "onboarding",
+      "revision": 1,
+      "inputTokens": 180,
+      "outputTokens": 45,
+      "estimatedCostUsd": 0.000054,
+      "events": [
+        {
+          "kind": "received",
+          "message": "Enquiry saved and queued.",
+          "details": {}
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Saved one CRM enquiry.",
+          "details": {
+            "stage": "draft",
+            "status": "queued"
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started draft.",
+          "details": {
+            "stage": "draft",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "model_usage",
+          "message": "Recorded model usage and configured cost estimate.",
+          "details": {
+            "inputTokens": 180,
+            "outputTokens": 45,
+            "estimatedCostUsd": 0.000054
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Draft prepared. A person must approve it before delivery.",
+          "details": {
+            "stage": "draft",
+            "status": "awaiting_approval"
+          }
+        },
+        {
+          "kind": "duplicate",
+          "message": "Repeated enquiry returned the existing run.",
+          "details": {}
+        },
+        {
+          "kind": "approved",
+          "message": "Approved this exact draft for the local test inbox.",
+          "details": {
+            "revision": 1
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started delivery.",
+          "details": {
+            "stage": "delivery",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Delivered the approved draft to the local test inbox.",
+          "details": {
+            "stage": "onboarding",
+            "status": "queued"
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started onboarding.",
+          "details": {
+            "stage": "onboarding",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Created one internal onboarding task.",
+          "details": {
+            "stage": "onboarding",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "key": "proof-1796195134383-rejected",
+      "status": "rejected",
+      "stage": "draft",
+      "revision": 1,
+      "inputTokens": 180,
+      "outputTokens": 45,
+      "estimatedCostUsd": 0.000054,
+      "events": [
+        {
+          "kind": "received",
+          "message": "Enquiry saved and queued.",
+          "details": {}
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Saved one CRM enquiry.",
+          "details": {
+            "stage": "draft",
+            "status": "queued"
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started draft.",
+          "details": {
+            "stage": "draft",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "model_usage",
+          "message": "Recorded model usage and configured cost estimate.",
+          "details": {
+            "inputTokens": 180,
+            "outputTokens": 45,
+            "estimatedCostUsd": 0.000054
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Draft prepared. A person must approve it before delivery.",
+          "details": {
+            "stage": "draft",
+            "status": "awaiting_approval"
+          }
+        },
+        {
+          "kind": "rejected",
+          "message": "Rejected. No follow-up will be delivered.",
+          "details": {
+            "revision": 1
+          }
+        }
+      ]
+    },
+    {
+      "key": "proof-1796195134383-rate-limit",
+      "status": "awaiting_approval",
+      "stage": "draft",
+      "revision": 1,
+      "inputTokens": 180,
+      "outputTokens": 45,
+      "estimatedCostUsd": 0.000054,
+      "events": [
+        {
+          "kind": "received",
+          "message": "Enquiry saved and queued.",
+          "details": {}
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "retry_scheduled",
+          "message": "Provider returned HTTP 429.",
+          "details": {
+            "stage": "crm",
+            "attempt": 1,
+            "retryAt": 1796195136259
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 2
+          }
+        },
+        {
+          "kind": "retry_scheduled",
+          "message": "Provider returned HTTP 429.",
+          "details": {
+            "stage": "crm",
+            "attempt": 2,
+            "retryAt": 1796195139833
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 3
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Saved one CRM enquiry.",
+          "details": {
+            "stage": "draft",
+            "status": "queued"
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started draft.",
+          "details": {
+            "stage": "draft",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "model_usage",
+          "message": "Recorded model usage and configured cost estimate.",
+          "details": {
+            "inputTokens": 180,
+            "outputTokens": 45,
+            "estimatedCostUsd": 0.000054
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Draft prepared. A person must approve it before delivery.",
+          "details": {
+            "stage": "draft",
+            "status": "awaiting_approval"
+          }
+        }
+      ]
+    },
+    {
+      "key": "proof-1796195134383-outage",
+      "status": "needs_review",
+      "stage": "crm",
+      "revision": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCostUsd": 0,
+      "events": [
+        {
+          "kind": "received",
+          "message": "Enquiry saved and queued.",
+          "details": {}
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "retry_scheduled",
+          "message": "Provider returned HTTP 503.",
+          "details": {
+            "stage": "crm",
+            "attempt": 1,
+            "retryAt": 1796195142868
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 2
+          }
+        },
+        {
+          "kind": "retry_scheduled",
+          "message": "Provider returned HTTP 503.",
+          "details": {
+            "stage": "crm",
+            "attempt": 2,
+            "retryAt": 1796195149844
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 3
+          }
+        },
+        {
+          "kind": "review_required",
+          "message": "Provider returned HTTP 503.",
+          "details": {
+            "stage": "crm",
+            "attempt": 3
+          }
+        }
+      ]
+    },
+    {
+      "key": "proof-1796195134383-invalid-model",
+      "status": "needs_review",
+      "stage": "draft",
+      "revision": 0,
+      "inputTokens": 180,
+      "outputTokens": 45,
+      "estimatedCostUsd": 0.000054,
+      "events": [
+        {
+          "kind": "received",
+          "message": "Enquiry saved and queued.",
+          "details": {}
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Saved one CRM enquiry.",
+          "details": {
+            "stage": "draft",
+            "status": "queued"
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started draft.",
+          "details": {
+            "stage": "draft",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "model_usage",
+          "message": "Recorded model usage and configured cost estimate.",
+          "details": {
+            "inputTokens": 180,
+            "outputTokens": 45,
+            "estimatedCostUsd": 0.000054
+          }
+        },
+        {
+          "kind": "review_required",
+          "message": "The model output was not supported by the enquiry. Review it and write a draft manually.",
+          "details": {
+            "stage": "draft",
+            "attempt": 1
+          }
+        }
+      ]
+    },
+    {
+      "key": "proof-1796195134383-lost-response",
+      "status": "completed",
+      "stage": "onboarding",
+      "revision": 1,
+      "inputTokens": 180,
+      "outputTokens": 45,
+      "estimatedCostUsd": 0.000054,
+      "events": [
+        {
+          "kind": "received",
+          "message": "Enquiry saved and queued.",
+          "details": {}
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Saved one CRM enquiry.",
+          "details": {
+            "stage": "draft",
+            "status": "queued"
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started draft.",
+          "details": {
+            "stage": "draft",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "model_usage",
+          "message": "Recorded model usage and configured cost estimate.",
+          "details": {
+            "inputTokens": 180,
+            "outputTokens": 45,
+            "estimatedCostUsd": 0.000054
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Draft prepared. A person must approve it before delivery.",
+          "details": {
+            "stage": "draft",
+            "status": "awaiting_approval"
+          }
+        },
+        {
+          "kind": "approved",
+          "message": "Approved this exact draft for the local test inbox.",
+          "details": {
+            "revision": 1
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started delivery.",
+          "details": {
+            "stage": "delivery",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "retry_scheduled",
+          "message": "Provider returned HTTP 503.",
+          "details": {
+            "stage": "delivery",
+            "attempt": 1,
+            "retryAt": 1796195155427
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started delivery.",
+          "details": {
+            "stage": "delivery",
+            "attempt": 2
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Delivered the approved draft to the local test inbox.",
+          "details": {
+            "stage": "onboarding",
+            "status": "queued"
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started onboarding.",
+          "details": {
+            "stage": "onboarding",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Created one internal onboarding task.",
+          "details": {
+            "stage": "onboarding",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "key": "proof-1796195134383-onboarding",
+      "status": "completed",
+      "stage": "onboarding",
+      "revision": 1,
+      "inputTokens": 180,
+      "outputTokens": 45,
+      "estimatedCostUsd": 0.000054,
+      "events": [
+        {
+          "kind": "received",
+          "message": "Enquiry saved and queued.",
+          "details": {}
+        },
+        {
+          "kind": "started",
+          "message": "Started crm.",
+          "details": {
+            "stage": "crm",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Saved one CRM enquiry.",
+          "details": {
+            "stage": "draft",
+            "status": "queued"
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started draft.",
+          "details": {
+            "stage": "draft",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "model_usage",
+          "message": "Recorded model usage and configured cost estimate.",
+          "details": {
+            "inputTokens": 180,
+            "outputTokens": 45,
+            "estimatedCostUsd": 0.000054
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Draft prepared. A person must approve it before delivery.",
+          "details": {
+            "stage": "draft",
+            "status": "awaiting_approval"
+          }
+        },
+        {
+          "kind": "approved",
+          "message": "Approved this exact draft for the local test inbox.",
+          "details": {
+            "revision": 1
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started delivery.",
+          "details": {
+            "stage": "delivery",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Delivered the approved draft to the local test inbox.",
+          "details": {
+            "stage": "onboarding",
+            "status": "queued"
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started onboarding.",
+          "details": {
+            "stage": "onboarding",
+            "attempt": 1
+          }
+        },
+        {
+          "kind": "retry_scheduled",
+          "message": "Provider returned HTTP 503.",
+          "details": {
+            "stage": "onboarding",
+            "attempt": 1,
+            "retryAt": 1796195163848
+          }
+        },
+        {
+          "kind": "started",
+          "message": "Started onboarding.",
+          "details": {
+            "stage": "onboarding",
+            "attempt": 2
+          }
+        },
+        {
+          "kind": "advanced",
+          "message": "Created one internal onboarding task.",
+          "details": {
+            "stage": "onboarding",
+            "status": "completed"
+          }
+        }
+      ]
+    }
+  ]
+}

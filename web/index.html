@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cedar Service Desk · Automation work sample</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="login" class="login-shell">
+      <div class="login-card">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <p class="eyebrow">Independent automation work sample</p>
+        <h1>Cedar Service Desk</h1>
+        <p>
+          A service enquiry becomes a reviewed follow-up and an onboarding task.
+          You control what gets delivered.
+        </p>
+        <form id="login-form">
+          <label
+            >Local review code<input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required /></label
+          ><button class="primary">Open service desk</button>
+        </form>
+        <p class="small">
+          Find your generated code in <code>.local/access.json</code>. This demo
+          uses synthetic records and a local test inbox.
+        </p>
+        <p id="login-error" role="alert"></p>
+      </div>
+    </div>
+    <div id="desk" hidden>
+      <header class="topbar">
+        <a class="brand" href="/"
+          ><span class="brand-mark" aria-hidden="true">C</span
+          ><span>Cedar <strong>Service Desk</strong></span></a
+        >
+        <div class="top-actions">
+          <span class="environment">Local demonstration</span
+          ><button id="logout" class="quiet">Sign out</button>
+        </div>
+      </header>
+      <main class="workspace">
+        <aside class="sidebar">
+          <p class="eyebrow">Enquiry operations</p>
+          <h1>A clear path<br />to follow-up.</h1>
+          <p class="muted">
+            Review the draft. Approve the next step. Keep the whole history.
+          </p>
+          <nav aria-label="Workspace">
+            <button data-view="runs" class="nav active">
+              Enquiries <span id="total-count">0</span></button
+            ><button data-view="inbox" class="nav">
+              Test inbox <span id="inbox-count">0</span></button
+            ><button data-view="guide" class="nav">How this works</button>
+          </nav>
+          <div class="boundary">
+            <span class="dot"></span
+            ><strong>Nothing goes to real customers.</strong>
+            <p>
+              CRM records and delivery receipts stay in isolated local
+              providers.
+            </p>
+          </div>
+        </aside>
+        <section class="main-panel">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Service enquiries</p>
+              <h2 id="page-title">Your review desk</h2>
+            </div>
+            <button id="new-button" class="primary">+ New test enquiry</button>
+          </div>
+          <p id="notice" class="notice" role="status" aria-live="polite"></p>
+          <p id="runtime-message" class="small"></p>
+          <section id="runs-view">
+            <div class="summary" aria-label="Current enquiry totals">
+              <div>
+                <span>Waiting for you</span
+                ><strong id="waiting-count">0</strong>
+              </div>
+              <div>
+                <span>Needs attention</span><strong id="review-count">0</strong>
+              </div>
+              <div>
+                <span>Completed</span><strong id="completed-count">0</strong>
+              </div>
+            </div>
+            <div class="toolbar">
+              <label class="search"
+                >Find an enquiry<input
+                  id="search"
+                  type="search"
+                  placeholder="Name, email or reference" /></label
+              ><label
+                >Show<select id="filter">
+                  <option value="all">All enquiries</option>
+                  <option value="awaiting_approval">
+                    Waiting for approval
+                  </option>
+                  <option value="needs_review">Needs attention</option>
+                  <option value="retry_wait">Retry scheduled</option>
+                  <option value="completed">Completed</option>
+                  <option value="rejected">Rejected</option>
+                </select></label
+              >
+            </div>
+            <div class="split">
+              <section class="queue" aria-label="Enquiry queue">
+                <div id="run-list"></div>
+              </section>
+              <section id="detail" class="detail" aria-label="Selected enquiry">
+                <div class="empty">
+                  <span class="empty-mark" aria-hidden="true">↗</span>
+                  <h3>Start with one enquiry</h3>
+                  <p>
+                    Create a synthetic request, then follow it from CRM intake
+                    to human approval.
+                  </p>
+                </div>
+              </section>
+            </div>
+          </section>
+          <section id="inbox-view" hidden>
+            <div class="panel intro">
+              <h3>Only messages you approved</h3>
+              <p>
+                This inbox records local delivery receipts. It does not send
+                SMTP email. Retried deliveries use the same receipt.
+              </p>
+            </div>
+            <div id="inbox-list"></div>
+          </section>
+          <section id="guide-view" hidden>
+            <div class="panel guide">
+              <p class="eyebrow">A person stays in control</p>
+              <h3>From enquiry to internal handover</h3>
+              <ol>
+                <li>
+                  <strong>Save the request.</strong> A stable reference prevents
+                  duplicate CRM records.
+                </li>
+                <li>
+                  <strong>Prepare a grounded draft.</strong> The model extracts
+                  text from the enquiry. Invalid output enters the review queue.
+                </li>
+                <li>
+                  <strong>Review and decide.</strong> Edit, approve or reject.
+                  Approval applies to the exact draft revision.
+                </li>
+                <li>
+                  <strong>Deliver once.</strong> The local inbox returns a
+                  stable receipt, including when a response is lost.
+                </li>
+                <li>
+                  <strong>Open onboarding.</strong> Create one internal CRM task
+                  after delivery succeeds.
+                </li>
+              </ol>
+              <h4>What the labels mean</h4>
+              <p>
+                <strong>Retry scheduled</strong> means a temporary failure will
+                retry automatically. After three failed attempts,
+                <strong>Needs attention</strong> asks a person to investigate. A
+                rejected enquiry stops without a message.
+              </p>
+              <h4>Demonstration boundaries</h4>
+              <p id="model-description"></p>
+              <p>
+                The business, customers and records are fictional. The CRM and
+                inbox are local simulators. n8n is the real workflow runtime. No
+                time-saved or client-production results are claimed.
+              </p>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <dialog id="new-dialog" aria-labelledby="new-title">
+      <form id="enquiry-form">
+        <div class="dialog-top">
+          <div>
+            <p class="eyebrow">Synthetic data only</p>
+            <h2 id="new-title">Create a test enquiry</h2>
+          </div>
+          <button
+            type="button"
+            id="close-dialog"
+            class="quiet"
+            aria-label="Close enquiry form"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >Reference<input
+            name="key"
+            id="enquiry-key"
+            required
+            minlength="8"
+            maxlength="80"
+        /></label>
+        <div class="form-row">
+          <label
+            >Name<input
+              name="name"
+              value="Alex Morgan"
+              required
+              maxlength="80" /></label
+          ><label
+            >Test email<input
+              name="email"
+              type="email"
+              value="alex@example.test"
+              required
+          /></label>
+        </div>
+        <label
+          >Enquiry notes<textarea
+            name="notes"
+            rows="4"
+            maxlength="1200"
+            required
+          >
+I need office cleaning twice a week. Please confirm availability for next month.</textarea></label
+        ><label
+          >Demonstration scenario<select name="scenario">
+            <option value="normal">Normal enquiry</option>
+            <option value="crm-transient">CRM rate limit, then recovery</option>
+            <option value="crm-outage">Persistent CRM failure</option>
+            <option value="invalid-model">Invalid model output</option>
+            <option value="delivery-uncertain">
+              Message accepted, response lost
+            </option>
+            <option value="onboarding-transient">Onboarding fails once</option>
+          </select></label
+        >
+        <p class="small">
+          All scenario controls affect this local demonstration only.
+        </p>
+        <p id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" id="cancel-dialog" class="quiet">Cancel</button
+          ><button class="primary" id="create-button">Save enquiry</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

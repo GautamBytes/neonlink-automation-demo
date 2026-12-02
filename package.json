@@ -1,0 +1,26 @@
+{
+  "name": "neonlink-automation-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/stack.mjs",
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "verify": "node scripts/verify.mjs",
+    "workflows:check": "node workflows/build.mjs --check",
+    "check": "npm run format:check && npm run lint && npm test && npm run workflows:check",
+    "test:browser": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings=0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1"
+  }
+}

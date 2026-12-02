@@ -1,0 +1,77 @@
+{
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "id": "NeonEnquiryIntake",
+  "name": "Cedar demo | Enquiry received",
+  "nodes": [
+    {
+      "id": "1711b6813a147b71b464d6f97fa5c3bb",
+      "name": "Enquiry webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "neonlink-enquiry",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "webhookId": "0cebc2303c8fda4b48044f1cc990660c",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "neonlink-intake-auth",
+          "name": "Neon Link local intake"
+        }
+      }
+    },
+    {
+      "id": "3cae73138591ca0f3adbd9a9ed881e8f",
+      "name": "Process saved steps",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.NEON_APP_URL + \"/internal/tick\" }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ \"Bearer \" + $env.NEON_WORKER_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Enquiry webhook": {
+      "main": [
+        [
+          {
+            "node": "Process saved steps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.local/
+playwright-report/
+test-results/
+package-lock.json
+workflows/exports/
+evidence/
+.agents/
